@@ -14,11 +14,18 @@ spring:
     mcp:
       client:
         request-timeout: 360s
-        stdio:
-          servers-configuration: classpath:/config/mcp-servers-config.json
+        sse:
+          connections:
+            mcp-server-computer:
+              url: http://127.0.0.1:8101
+    #        stdio:
+    #          servers-configuration: classpath:/config/mcp-servers-config.json
     openai:
       base-url: ${SPRING_AI_OPENAI_BASE_URL}
       api-key: ${SPRING_AI_OPENAI_API_KEY}
+      chat:
+        options:
+          model: ${SPRING_AI_OPENAI_CHAT_MODEL}
       embedding:
         options:
           model: ${SPRING_AI_OPENAI_EMBEDDING_MODEL}
